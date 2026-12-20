@@ -2,9 +2,9 @@
 
 Житель находится в 860 метрах от аварии. Радиус оповещения — 800 метров, а телефон может ошибиться на 100. **Стоит ли показать предупреждение?** В TRIAD можно изменить одно условие и увидеть, когда меняется ответ.
 
-**[Скачать демо для браузера](https://github.com/olmos2007/triad-demo/raw/refs/heads/main/index.html)** · [Как проверяли результаты](EVALUATION.md) · [Проверить расчёты](verify.py)
+**[Скачать демо (ZIP)](https://github.com/olmos2007/triad-demo/archive/refs/heads/main.zip)** · [Как проверяли результаты](EVALUATION.md) · [Проверить расчёты](verify.py)
 
-Откройте скачанный `index.html` в браузере. Интерфейс доступен на русском, узбекском и английском. Установка, регистрация и доступ к геолокации не нужны.
+Распакуйте архив и откройте `index.html` в браузере. Интерфейс доступен на русском, узбекском и английском. Установка, регистрация и доступ к геолокации не нужны.
 
 [![Симуляция аварии на водопроводе. Погрешность координат пересекает границу зоны оповещения.](alert.jpg)](alert.jpg)
 
@@ -26,7 +26,7 @@
 <details>
 <summary><strong>O‘zbekcha · Bir daqiqalik sinov</strong></summary>
 
-TRIAD shahar xavfsizligi bo‘yicha uch qarorni tushuntiradi. [Demo faylini yuklab oling](https://github.com/olmos2007/triad-demo/raw/refs/heads/main/index.html), brauzerda oching va **UZ** ni tanlang.
+TRIAD shahar xavfsizligi bo‘yicha uch qarorni tushuntiradi. [ZIP arxivini yuklab oling](https://github.com/olmos2007/triad-demo/archive/refs/heads/main.zip), arxivdan `index.html` faylini chiqarib, brauzerda oching va **UZ** ni tanlang.
 
 1. **Xabarlar** bo‘limida «Chegarada» ni tanlang. Joylashuv xatoligini 100 metrdan 50 metrgacha kamaytiring.
 2. **SMS tahlili** bo‘limida bir xil taklifdagi ikki manzilni solishtiring. Bank faqat bitta sahifani tasdiqlagan.
@@ -38,7 +38,7 @@ Sinovda sun’iy ma’lumotlar ishlatilgan. Demo joylashuvingizni so‘ramaydi v
 <details>
 <summary><strong>English · One-minute walkthrough</strong></summary>
 
-TRIAD is a public safety research prototype for Uzbekistan. [Download the demo](https://github.com/olmos2007/triad-demo/raw/refs/heads/main/index.html), open it in a browser and select **EN**.
+TRIAD is a public safety research prototype for Uzbekistan. [Download the ZIP](https://github.com/olmos2007/triad-demo/archive/refs/heads/main.zip), extract it, open `index.html` in a browser and select **EN**.
 
 1. Under **Alerts**, select **Near edge**. Reduce location uncertainty from 100 to 50 metres, then issue and cancel a simulated citywide alert.
 2. Under **SMS check**, compare two identical offers with different addresses. Only one exact page appears in the bank’s notice.
