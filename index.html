@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TRIAD · Three interactive public safety scenarios for Uzbekistan. Synthetic data. RU / UZ / EN.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TRIAD · Uzbekistan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0L40 36H0Z' fill='%23039b82'/%3E%3Ccircle cx='20' cy='24' r='6' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#102f3a;--sub:#526a71;--line:#dbe4e4;--accent:#007663;--navy:#102f3a;--ice:#72f0ce;--paper:#f4f7f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+button,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--accent)}button{border:0;background:none;padding:0;line-height:1.25;font-weight:600}button:hover{color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid #d08b18;outline-offset:4px}button,svg{vertical-align:middle}svg{flex-shrink:0}
+h1,h2,p,h3{margin:0}p{color:var(--sub)}b,strong,h1,h2,h3{font-weight:650}h1{font-size:clamp(31px,4vw,50px);line-height:1.12;letter-spacing:-.044em}h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.035em}h3{font-size:19px;letter-spacing:-.02em}small,.fine{font-size:14px;color:var(--sub)}.mono,.tag{font:600 12px/1.5 Consolas,'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{width:min(1160px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}header>.wrap{height:72px}.logo{gap:9px;font-size:25px;letter-spacing:.105em;font-weight:800}.country{padding-left:17px;margin-left:7px;border-left:1px solid var(--line);color:var(--sub);letter-spacing:.02em;font-size:14px;font-weight:500}
+#langs,.seg{display:flex;gap:3px;background:#edf2f1;padding:4px;border-radius:11px}#langs button,.seg button{padding:8px 12px;color:#496168;font-size:14px;border-radius:8px}#langs button[aria-pressed=true],.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #112b3921;color:var(--accent)}#langs button:hover,.seg button:hover{color:#005d4d;background:#fff9}
+.intro{display:flex;align-items:center;justify-content:space-between;margin:32px 0 26px;gap:12px}.intro p{margin-top:9px;font-size:17px}.lab{display:flex;align-items:center;gap:7px;color:#39635d;white-space:nowrap;border:1px solid #c8ded9;background:#e9f3ef;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+nav{display:flex;gap:28px;border-bottom:1px solid #d0dddd;margin-bottom:24px}nav button{display:flex;gap:9px;align-items:center;position:relative;color:var(--sub);padding:5px 3px 15px;font-size:16px}nav button[aria-pressed=true]{color:var(--accent)}nav button[aria-pressed=true]:after{content:'';position:absolute;height:3px;background:currentColor;bottom:-1px;left:0;right:0}
+.card{display:grid;grid-template-columns:1.13fr 1fr;border-radius:21px;background:white;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 35px #14353506}
+.stage{background:var(--navy);color:white;padding:28px 31px;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;min-height:430px;gap:16px}
+.stage .tag{color:var(--ice)}.stage .fine{color:#d2e8e9}.map{position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;background:#102e3b}.map svg{width:100%;height:100%}.map:after{position:absolute;inset:0;content:'';background:linear-gradient(0deg,#0b2635 1%,transparent 21%, transparent 80%,#0b2635 99%)}
+.legend{align-self:flex-start;gap:16px;flex-wrap:wrap;font-size:14px}.legend i{border-radius:50%;width:10px;height:10px;display:inline-block;background:var(--ice)}.legend i.zone{background:#ffc56b}.legend i.dot{box-shadow:0 0 0 2px white}
+.detail{padding:30px 34px;display:flex;flex-direction:column;gap:19px;min-width:0;justify-content:center}.label{font-size:14px;font-weight:600;color:var(--sub);margin-bottom:9px}.seg button{flex:1;min-height:39px;padding:6px;overflow-wrap:anywhere}.seg{width:100%}
+.verdict{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;border-radius:6px;padding:5px 10px}.amber{color:#885006;background:#fff1d4}.green{color:#006b57;background:#dff6ed}.red{color:#a32e2e;background:#ffebea}.grey{color:#456172;background:#e9f0f4}
+.control{margin:0}.meter{font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}.meter output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}.control input{width:100%;margin:8px 0 0;display:block;height:21px}
+.primary,.ghost{border-radius:11px;min-height:47px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;padding:10px 16px}.primary{background:var(--accent);color:white;flex:1}.primary:hover{background:#005f51;color:white}.ghost{border:1px solid var(--line);padding:11px}.ghost:hover{background:var(--paper)}
+.bottom{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}.bench{padding:22px 4px;display:flex;align-items:center;justify-content:space-between;gap:20px}.bench p{font-size:15px;flex:1}.bench button{color:var(--accent);font-size:15px}.bench button:hover{text-decoration:underline}footer{border-top:1px solid var(--line);padding:17px 0 25px}
+.big{font-size:clamp(44px,6vw,64px);font-weight:650;line-height:1.1;letter-spacing:-.045em;color:var(--ice)}
+#plot{width:100%;display:block}.sms{margin:8px auto;width:min(405px,100%);background:#fff;color:var(--ink);border-radius:18px;padding:23px;box-shadow:0 14px 44px #04182077}.sms .bubble{background:#eff4f3;border-radius:13px 13px 13px 0;padding:15px 17px;margin-top:15px;line-height:1.55}.sms code{display:block;color:#075c65;overflow-wrap:anywhere;font-size:15px;margin-top:5px;font-weight:bold}.avatar{display:grid;place-items:center;width:37px;height:37px;background:#dff2ed;color:var(--accent);border-radius:50%}.paper{background:#f2f6f5;padding:14px 16px;border-radius:12px;font-size:15px}.paper .label{color:var(--accent);margin-bottom:6px}
+dialog{width:min(650px,94%);border:none;border-radius:19px;color:var(--ink);padding:28px;max-height:86dvh}dialog::backdrop{background:#0b2439aa}dialog p{margin:9px 0 18px}dialog h3{margin-top:22px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);text-align:right;padding:9px 3px}td:first-child,th:first-child{text-align:left}tr:last-child td{color:var(--accent);font-weight:600}details{font-size:14px;line-height:1.6}summary{cursor:pointer;font-weight:600}
+@media(max-width:950px){.detail,.stage{padding:23px}.intro{align-items:flex-start;flex-direction:column-reverse;margin:23px 0}.lab{padding:5px 10px}.card{grid-template-columns:1fr 1.05fr}.detail{gap:14px}.legend{font-size:13px}.stage{min-height:380px}}
+@media(max-width:760px){header>.wrap{height:60px}.logo{font-size:21px}.logo svg{width:30px}.country{display:none}#langs button{padding:7px 10px}.intro{margin:20px 0 18px;gap:8px}.intro p{font-size:15px;margin-top:7px}.card{display:block;border-radius:16px}.stage{padding:18px;min-height:0}.stage.geo{height:clamp(250px,73vw,400px)}.stage .tag{font-size:11px}.stage .fine{font-size:13px}nav{gap:6px;justify-content:space-between;margin-bottom:16px}nav button{font-size:14px;flex:1;justify-content:center;gap:6px;padding:5px 0 12px}nav button svg{width:18px}.detail{padding:20px}.bench{align-items:flex-start;flex-direction:column;gap:9px}footer.row{display:block}footer button{margin-top:10px}.sms{margin:0 auto;padding:15px}.sms .bubble{margin-top:9px}.stage .legend{font-size:12px}.seg button{min-height:42px}dialog{padding:20px}.control input{height:25px}.bench p{font-size:14px}.row{gap:8px}}
+@media(max-width:395px){nav button{flex-direction:column}.intro h1{font-size:28px}.legend{font-size:11px}.seg button,.meter{font-size:13px}.detail{padding:16px}.stage{padding:14px}.tag{letter-spacing:.04em}.sms code{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row spread"><div class="logo row"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#007663" d="M20 1 31 20H22L16 9Z"/><path fill="#109c80" d="M14 12 18 20 9 36H0Z"/><path fill="#183b47" d="M12 36 17 28H26L23 23H33L40 36Z"/></svg>TRIAD<span class="country" id="country"></span></div><div id="langs"></div></div></header>
+<main class="wrap">
+<section class="intro"><div><h1 id="title"></h1><p id="lead"></p></div><span class="lab" id="lab"></span></section>
+<nav id="nav"></nav>
+<section class="card" id="scene"></section>
+<section class="bench"><p id="note"></p><button class="row" id="results"></button></section>
+<footer class="row spread fine"><span id="privacy"></span><button id="reset" class="row"></button></footer>
+<noscript>TRIAD · Для прохождения сценариев включите JavaScript. Please enable JavaScript for the interactive demo.</noscript>
+</main>
+<dialog id="report" aria-labelledby="rtitle"></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+  map:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  sms:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6',
+  forecast:'M3 3v17h18M6 15l5-6 4 3 6-8m-5 0h5v5',
+  lab:'M9 3h6m-5 0v7L4 19a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2l-6-9V3M8 14h8',
+  right:'M4 12h16m-6-6 6 6-6 6', reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',close:'M5 5l14 14M19 5 5 19',
+  ok:'M4 12l5 5L20 6',alert:'M12 8v5m0 3v.2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
+  bell:'M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3ZM10 20a2 2 0 0 0 4 0'
+};
+function icon(key,size=20){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[key]+'"/></svg>'}
+const scenes=['map','sms','forecast'];
+const langs=['ru','uz','en'];
+const params=new URLSearchParams(location.search);
+let lang=langs.includes(params.get('lang'))?params.get('lang'):'ru';
+let page=Math.max(0,scenes.indexOf(location.hash.slice(1)));
+const initial=()=>({phase:0,position:1,error:100,msg:0,threshold:65,revealed:false});
+let state=initial();
+const t=(ru,uz,en)=>[ru,uz,en][langs.indexOf(lang)];
+const fmt=n=>String(n).replace('.',lang==='en'?'.':',');
+const unit=()=>t('м','m','m');
+const badge=(color,ico,label)=>'<span class="badge '+color+'">'+icon(ico,16)+label+'</span>';
+const button=(op,text,on=false)=>'<button data-act="'+op+'" aria-pressed="'+on+'">'+text+'</button>';
+const group=(name,text,choices,value)=>'<div><div class="label" id="'+name+'">'+text+'</div><div class="seg" role="group" aria-labelledby="'+name+'">'+choices.map((s,i)=>button(name+i,s,i===value)).join('')+'</div></div>';
+const action=(op,label,ico='right')=>'<div class="row"><button class="primary" data-act="'+op+'">'+label+icon(ico,18)+'</button></div>';
+function slider(id,title,lo,hi,step,value,suffix){
+  return '<div class="control"><label class="meter" for="'+id+'">'+title+'<output id="amount" for="'+id+'">'+value+suffix+'</output></label><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+value+'"></div>';
+}
+function card(kind,visual,detail,note){
+  $('scene').innerHTML='<div class="stage '+kind+'">'+visual+'</div><div class="detail">'+detail+'</div>';
+  $('note').innerHTML=note;
+}
+
+// In the diagram, 0.15 SVG units represent one metre. No device coordinates are read.
+const distances=[420,860,1600];
+const radius=800;
+function geo(){
+ const onMap=t('Авария на водопроводе','Suv quvuridagi avariya','Water main break');
+ const map='<div class="map"><svg aria-hidden="true" viewBox="60 23 480 374" style="overflow:visible">'+
+ '<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="158" height="126" patternTransform="rotate(-21)"><rect width="158" height="126" fill="#123847"/>'+
+ '<path d="M0 0H158V126H0Z M0 62H158 M82 0V126" fill="none" stroke="#365667" stroke-width="3"/>'+
+ '<path d="M0 33H158M0 89H158M31 0V126M55 0V62M122 0V126M82 105H158" stroke="#284958" stroke-width="1.5"/>'+
+ '<path d="M8 8h18v19H8zM37 8h12v19H37zM89 39h26v17H89zM8 70h18v13H8zM90 8h26v20H90zM37 70h37v12H37zM130 69h20v13h-20zM89 110h24v10H89zM36 96h39v24H36Z" fill="#1b4050"/></pattern>'+
+ '<pattern id="stripes" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#ffce76" stroke-width="2" opacity=".23"/></pattern></defs>'+
+ '<rect x="-500" y="-500" width="1600" height="1500" fill="url(#grid)"/>'+
+ '<path d="M0 303l78-30 25 62-78 32ZM445 60l77-30 44 114-46 18-24-57-30 9Z M344 383l60-24 39 101-59 22Z" fill="#165349"/>'+
+ '<path d="M599-130 Q506 30 438 119 T419 288 T273 535 L60 680" stroke="#183848" fill="none" stroke-width="46"/>'+
+ '<path d="M599-130 Q506 30 438 119 T419 288 T273 535 L60 680" stroke="#196280" fill="none" stroke-width="33"/>'+
+ '<g fill="none" stroke-linecap="round"><path id="ways" d="M-170 363L825 -19M33 -70L292 606M-160 575L845 189M-20 21Q250 -1 408 202L742 572M102 514Q202 282 302 258T511 268L736 94" stroke="#0c2a36" stroke-width="10"/>'+
+ '<use href="#ways" stroke="#55717d" stroke-width="5"/><path d="M-23 437L685 165M182 -90L454 622" stroke="#4c6d79" stroke-width="3"/></g>'+
+ '<g id="zone"><circle cx="230" cy="210" r="120" fill="#ffbb53" fill-opacity=".16"/><circle cx="230" cy="210" r="120" fill="url(#stripes)" stroke="#ffc56b" stroke-width="2.3" stroke-dasharray="7 5"/>'+
+ '<circle cx="230" cy="210" r="29" fill="#ffbf5533"/><circle cx="230" cy="210" r="18" fill="#ffc56b"/><path d="M230 201v10m0 6v1" stroke="#422c0a" stroke-width="3.5" stroke-linecap="round"/>'+
+ '<text x="230" y="162" text-anchor="middle" fill="#ffdfaa" font-size="17" font-weight="600">R 800 '+unit()+'</text></g>'+
+ '<g id="pin"><circle id="accuracy" r="15" fill="#50edc344" stroke="#72f0ce" stroke-width="2"/><circle r="9" stroke="white" stroke-width="3.5" fill="#04bc96"/><path d="M0-12V-33" stroke="#cefef0" stroke-width="2"/>'+
+ '<rect x="-40" y="-59" width="80" height="29" rx="7" fill="#d6fff2"/><text id="distance" text-anchor="middle" y="-39" fill="#063c3c" font-size="15" font-weight="bold"></text></g>'+
+ '<path d="M75 328h75M75 323v9M150 323v9" stroke="#d2edef" stroke-width="2"/><text x="112" y="316" fill="#d2edef" text-anchor="middle" font-size="14">500 '+unit()+'</text>'+
+ '<g transform="translate(514 84)"><circle r="20" fill="#102a36" stroke="#7797a5"/><path d="M0-13 8 10 0 5 -8 10Z" fill="white"/><path d="M0-13 8 10 0 5Z" fill="#8baab7"/></g></svg></div>';
+ const stage=map+'<div class="row spread"><span class="tag">'+onMap+'</span><span class="fine">01 / 03</span></div>'+
+ '<div class="row legend"><span class="row"><i class="zone" id="legend"></i><span id="scope"></span></span><span class="row"><i class="dot"></i>'+t('Житель','Aholi vakili','Resident')+'</span></div>';
+ const choices=[t('Внутри','Ichkarida','Inside'),t('У границы','Chegarada','Near edge'),t('Далеко','Uzoqda','Far away')];
+ const labels=[t('Оповестить весь город','Butun shaharni ogohlantirish','Alert the whole city'),t('Отменить оповещение','Ogohlantirishni bekor qilish','Cancel alert'),t('Вернуть локальную зону','Mahalliy hududga qaytish','Restore local zone')];
+ card('geo',stage,'<div class="verdict" aria-live="polite" id="decision"></div>'+
+ group('position',t('Где находится житель?','Fuqaro qayerda?','Where is the resident?'),choices,state.position)+
+ (state.phase===0?slider('error',t('Погрешность геолокации','Joylashuv xatoligi','Location uncertainty'),0,300,10,state.error,' '+unit()):'')+
+ action('phase',labels[state.phase],['bell','close','reset'][state.phase]),
+ t('<b>12 000 точек, ошибка в заданных пределах.</b> С учётом погрешности пропусков стало меньше (470 → 0), а лишних показов больше (426 → 1 978).',
+ '<b>12 000 nuqta, xato belgilangan chegarada.</b> Xatolik hisobga olinganda o‘tkazib yuborishlar 470 dan 0 ga tushdi, ortiqcha xabarlar 426 dan 1 978 ga oshdi.',
+ '<b>12,000 simulated points.</b> With bounded error, the margin cut missed alerts from 470 to 0 and raised extra deliveries from 426 to 1,978.'));
+ updateGeo();
+}
+function updateGeo(){
+ const {phase,position,error}=state;
+ const d=distances[position];
+ const key=phase===2?4:phase===1?3:d+error<=radius?0:d-error<=radius?1:2;
+ const m=unit();
+ const low=(d-error)+' '+m, high=(d+error)+' '+m;
+ const copy=[
+ [t('В зоне','Hudud ichida','Inside the zone'),t('Показать предупреждение','Ogohlantirishni ko‘rsatish','Show the alert'),t('Даже с учётом погрешности расстояние до центра не превышает '+high+'. Радиус зоны — 800 м.','Xatolik bilan ham markazgacha masofa '+high+' dan oshmaydi. Hudud radiusi 800 m.','Even with the margin, the resident is at most '+high+' from the centre, inside the 800 m radius.')],
+ [t('На границе зоны','Hudud chegarasida','Boundary overlap'),t('Предупредить о возможном риске','Ehtimoliy xavf haqida ogohlantirish','Warn of possible exposure'),t('До центра от '+low+' до '+high+'. Житель может быть в радиусе 800 м. Уменьшите погрешность и сравните решение.','Markazgacha masofa '+low+' dan '+high+' gacha. Fuqaro 800 m radiusda bo‘lishi mumkin. Xatolikni kamaytirib ko‘ring.','The resident could be '+low+' to '+high+' from the centre, possibly inside the 800 m zone. Reduce the uncertainty to see the decision change.')],
+ [t('Вне зоны','Hududdan tashqarida','Outside the zone'),t('Пропустить локальный сигнал','Mahalliy xabarni ko‘rsatmaslik','Skip the local alert'),t('Даже ближайшая возможная точка в '+low+' от центра. Это за пределами радиуса 800 м.','Eng yaqin taxminiy nuqta ham markazdan '+low+' masofada. Bu 800 m radiusdan tashqarida.','The closest possible position is '+low+' from the centre, beyond the 800 m radius.')],
+ [t('Весь город','Butun shahar','Citywide'),t('Оповестить всех жителей','Barchani ogohlantirish','Notify every resident'),t('Источник расширил зону до всего города. Переключите точку жителя. Теперь предупреждение видно везде.','Manba hududni butun shahargacha kengaytirdi. Joyni o‘zgartiring. Endi xabar hamma joyda ko‘rinadi.','The source extended the alert to the whole city. Switch positions and every resident will see it.')],
+ [t('Отмена','Bekor qilindi','Cancelled'),t('Предупреждение снято','Ogohlantirish olib tashlandi','Alert withdrawn'),t('Источник отменил учебное оповещение. Активного предупреждения больше нет ни в одной точке.','Manba mashq xabarini bekor qildi. Shaharning hech bir nuqtasida faol ogohlantirish qolmadi.','The source cancelled the simulated alert. It is no longer active at any position.')]];
+ const [tag,title,body]=copy[key];
+ $('decision').innerHTML=badge(['amber','amber','grey','amber','green'][key],['bell','alert','map','bell','ok'][key],tag)+'<h2>'+title+'</h2><p>'+body+'</p>';
+ $('pin').setAttribute('transform','translate('+(230+d*.15)+' 210)');
+ $('distance').textContent=phase?t('Здесь','Shu yer','Here'):d+' '+m;
+ $('accuracy').setAttribute('r',phase?0:error*.15);
+ $('zone').style.display=phase?'none':'';
+ $('legend').style.background=phase===2?'#aac1cd':'';
+ $('scope').textContent=phase===0?t('Зона оповещения','Xabar hududi','Alert zone'):copy[key][0];
+ document.querySelector('.map').style.boxShadow=phase===1?'inset 0 0 0 4px #ffc56b':'none';
+ if(!phase)$('amount').textContent=error+' '+m;
+}
+
+function messages(){
+ const examples=[
+ ['Bank B','bank-b-promo.example/dec',t('Декабрьский кешбэк уже доступен. Подробности акции','Dekabr keshbeki boshlandi. Aksiya tafsilotlari','December cashback is available. Offer details'),
+ 'amber',t('Неизвестно','Noma’lum','Unknown'),t('Акция есть. А этот адрес?','Aksiya bor. Bu manzil-chi?','Real offer. What about the address?'),
+ t('Банк подтвердил кешбэк за декабрь. В его объявлении нет ссылки на этот домен.','Bank dekabr keshbekini tasdiqladi. E’londa bu domenga havola yo‘q.','The bank announced December cashback. Its notice does not list this domain.'),
+ t('Адрес встретился в трёх сообщениях. Число повторов не доказывает подлинность. Сравните со вторым примером.','Manzil uchta xabarda uchradi. Takrorlanish haqiqiylikni isbotlamaydi. Ikkinchi misol bilan solishtiring.','Three messages mention this address. Repetition alone cannot verify a link. Compare it with the second example.')],
+ ['Bank B','bank-b.example/news/12',t('Декабрьский кешбэк уже доступен. Подробности акции','Dekabr keshbeki boshlandi. Aksiya tafsilotlari','December cashback is available. Offer details'),
+ 'green',t('Подтверждено','Tasdiqlangan','Confirmed'),t('Точный адрес совпал','Manzil to‘liq mos keldi','Exact address match'),
+ t('Банк B указал эту страницу в объявлении. Домен также есть в учебном реестре банка.','B banki e’londa aynan shu sahifani ko‘rsatgan. Domen ham o‘quv reyestrida bor.','Bank B explicitly named this page in its notice. Its domain also appears in the simulated bank registry.'),
+ t('Подтверждение относится только к показанному адресу. Оно ничего не говорит о личности отправителя SMS.','Tasdiq faqat ko‘rsatilgan manzilga tegishli. SMS yuboruvchining shaxsi noma’lum.','The finding applies to this address. It does not establish who sent the text message.')],
+ ['Bank A','bank-a-verify.example/login',t('Срочно подтвердите данные карты по ссылке','Karta ma’lumotlarini havola orqali zudlik bilan tasdiqlang','Confirm your card details immediately at this link'),
+ 'red',t('Подозрительно','Shubhali','Suspicious'),t('Банк опроверг запрос','Bank so‘rovni rad etdi','The bank denied this request'),
+ t('Банк A опроверг рассылку с просьбой подтвердить карту по SMS. Адрес связан с этой рассылкой.','A banki SMS orqali kartani tasdiqlashni so‘raganini rad etdi. Manzil shu xabarlarga bog‘liq.','Bank A denied sending card verification requests by SMS. The address appeared in that campaign.'),
+ t('В учебном эпизоде 8 сообщений из 7 источников. Ключевой аргумент — опровержение самого банка.','Mashqda 7 manbadan 8 ta xabar bor. Asosiy dalil bankning raddiyasi.','The exercise includes eight reports from seven sources. The bank’s denial is the decisive evidence.')]];
+ const [bank,url,body,color,status,heading,why,evidence]=examples[state.msg];
+ const stage='<div class="row spread"><span class="tag">'+t('Пример SMS','SMS namunasi','Sample SMS')+'</span><span class="fine">02 / 03</span></div>'+
+ '<div class="sms"><div class="row"><span class="avatar">'+icon('sms')+'</span><strong>'+bank+'</strong><small style="margin-left:auto">SMS</small></div><div class="bubble">'+body+'<code>'+url+'</code></div></div>'+
+ '<div class="fine">'+t('Вымышленные банки и адреса · Разбор на 13:30 UTC','Xayoliy banklar va manzillar · 13:30 UTC','Fictional banks and addresses · As of 13:30 UTC')+'</div>';
+ card('bank',stage,group('msg',t('Сравните сообщения','Xabarlarni solishtiring','Compare messages'),
+ [t('Акция','Aksiya','Offer'),t('Сайт банка','Bank sayti','Bank site'),t('Запрос','So‘rov','Request')],state.msg)+
+ '<div class="verdict" aria-live="polite">'+badge(color,color==='green'?'ok':'alert',status)+'<h2>'+heading+'</h2><p>'+why+'</p></div>'+
+ '<div class="paper"><div class="label">'+t('Основание решения','Qaror asosi','Evidence')+'</div>'+evidence+'</div>'+
+ action('next',t('Следующее SMS','Keyingi SMS','Next message')),
+ t('<b>Записанные результаты TRIAD.</b> В первых двух SMS одинаковый текст. Решение меняется при замене адреса.',
+ '<b>TRIAD natijalari.</b> Dastlabki ikki SMS matni bir xil. Manzil o‘zgarganda xulosa ham o‘zgaradi.',
+ '<b>Recorded TRIAD results.</b> The first two texts are identical except for the address. Only one address is confirmed.'));
+}
+const probability=0.436749;
+function forecast(){
+ const show=state.revealed;
+ const bars=[1,1,3,2,0,0].map((n,i)=>{
+  const x=71+i*74, y=162-n*36;
+  const future=i>=4;
+  return '<rect x="'+(x-19)+'" y="'+(future?159:y)+'" width="38" height="'+(future?3:n*36)+'" rx="4" fill="'+(future?'#ffc56b':'#72e6c4')+'" opacity="'+(future&&!show?0:1)+'"/>'+
+  '<text x="'+x+'" y="'+(y-10)+'" fill="'+(future?'#ffcd82':'#e0fff7')+'" font-size="19" text-anchor="middle">'+(future&&!show?'?':n)+'</text>'+
+  '<text x="'+x+'" y="190" fill="#c2d8df" font-size="15" text-anchor="middle">'+['12:00','12:15','12:30','12:45','13:00','13:15'][i]+'</text>';
+ }).join('');
+ const plot='<svg id="plot" aria-hidden="true" viewBox="0 0 510 205"><rect x="330" y="5" width="150" height="157" fill="#ffc56b" opacity=".09" rx="5"/><path d="M330 5V164" stroke-dasharray="4 5" stroke="#ffd48d"/><path d="M32 54H480M32 90H480M32 126H480M32 162H480" fill="none" stroke="#ffffff30"/>'+bars+'</svg>';
+ const stage='<div class="row spread"><span class="tag">BANK A · 13:00 UTC</span><span class="fine">03 / 03</span></div><div><div class="big">'+fmt(43.7)+'%</div><div>'+t('Вероятность 4 и более сообщений за 30 минут','30 daqiqada kamida 4 ta xabar kelish ehtimoli','Chance of at least 4 reports in 30 minutes')+'</div></div>'+plot+
+ '<div class="fine">'+t('Столбец — 15 минут. Жёлтая область — следующие полчаса.','Har bir ustun 15 daqiqa. Sariq soha keyingi yarim soat.','Each bar covers 15 minutes. Shading marks the next half hour.')+'</div>';
+ card('forecast',stage,'<div class="verdict" id="decision" aria-live="polite"></div>'+
+ slider('threshold',t('Порог передачи на проверку','Tekshiruv chegarasi','Review threshold'),10,90,5,state.threshold,'%')+
+ '<div class="paper" id="outcome" aria-live="polite"></div>'+
+ action('reveal',show?t('Скрыть результат','Natijani yashirish','Hide outcome'):t('Показать факт за 13:00–13:30','13:00–13:30 natijasini ko‘rish','Reveal 13:00–13:30 outcome'),show?'reset':'right'),
+ t('<b>16 259 тестовых прогнозов.</b> Средняя квадратичная ошибка вероятности (Brier) — 0,181251 против 0,184619 у лучшего ориентира.',
+ '<b>16 259 ta sinov prognozi.</b> Brier xatosi 0,181251. Eng yaxshi taqqoslash usulida bu ko‘rsatkich 0,184619.',
+ '<b>16,259 test forecasts.</b> Brier score was 0.181251 versus 0.184619 for the strongest baseline. Lower is better.'));
+ updateForecast();
+}
+function updateForecast(){
+ const review=probability>=state.threshold/100;
+ $('amount').textContent=state.threshold+'%';
+ $('decision').innerHTML=badge(review?'amber':'grey',review?'alert':'forecast',review?t('Порог достигнут','Chegaraga yetdi','Above threshold'):t('Ниже порога','Chegaradan past','Below threshold'))+
+ '<h2>'+(review?t('Передать аналитику','Tahlilchiga yuborish','Send for review'):t('Продолжить наблюдение','Kuzatishni davom ettirish','Keep monitoring'))+'</h2><p>'+
+ t('За четыре интервала поступило 1, 1, 3 и 2 сообщения. Прогноз на следующие два — в среднем 3,54. Меняйте порог, чтобы увидеть решение.',
+ 'To‘rt davrda 1, 1, 3 va 2 ta xabar keldi. Keyingi ikki davr uchun o‘rtacha prognoz 3,54 ta. Qarorni ko‘rish uchun chegarani o‘zgartiring.',
+ 'The last four counts were 1, 1, 3 and 2. The forecast mean for the next two combined is 3.54. Adjust the threshold to see when a review starts.')+'</p>';
+ $('outcome').textContent=state.revealed?
+ (review?t('Факт — 0 + 0 сообщений. При этом пороге проверка оказалась бы лишней.','Natija 0 + 0 ta xabar. Bu chegarada tekshiruv ortiqcha bo‘lar edi.','Observed 0 + 0 reports. This threshold would have triggered an unnecessary review.'):
+ t('Факт — 0 + 0 сообщений. В этом примере решение наблюдать оказалось верным.','Natija 0 + 0 ta xabar. Bu misolda kuzatish qarori to‘g‘ri bo‘ldi.','Observed 0 + 0 reports. Monitoring was the correct decision in this example.')):
+ t('Прогноз описывает поток обращений. Он не оценивает вероятность мошенничества.','Prognoz murojaatlar oqimini baholaydi. Bu firibgarlik ehtimoli emas.','This forecast measures report volume. It does not estimate the probability of fraud.');
+}
+
+function report(){
+ const title=t('Что проверяли','Sinov natijalari','Test results');
+ const missed=t('Пропуски','O‘tkazilgan','Missed');
+ const extra=t('Лишние','Ortiqcha','Extra');
+ const closed=t('Закрыть','Yopish','Close');
+ function table(a,b,c,rows){
+  return '<table><thead><tr><th>'+a+'</th><th>'+b+'</th><th>'+c+'</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ }
+ $('report').innerHTML='<div class="row spread"><h2 id="rtitle">'+title+'</h2><button class="ghost" data-act="close" aria-label="'+closed+'">'+icon('close')+'</button></div>'+
+ '<p>'+t('Все данные синтетические. Показатели относятся к тестовым сериям TRIAD. Изменение ползунков влияет только на текущий пример.',
+ 'Barcha ma’lumotlar sun’iy. Ko‘rsatkichlar TRIAD sinovlariga tegishli. Sozlamalar faqat joriy misolga ta’sir qiladi.',
+ 'All data are synthetic. These results are from TRIAD test runs. The sliders only change the current example.')+'</p>'+
+ '<h3>'+t('Оповещения · 12 000 точек','Xabarlar · 12 000 nuqta','Alerts · 12,000 points')+'</h3>'+
+ '<p>'+t('Радиус зоны 800 м. Точки сосредоточены у границы. В первом опыте фактическая ошибка укладывается в заявленные 30, 100 или 300 м.','Hudud radiusi 800 m. Nuqtalar chegara yaqinida zichroq. Birinchi sinovda haqiqiy xato belgilangan 30, 100 yoki 300 m dan oshmaydi.','The alert radius is 800 m. Sampling favours the boundary. In the first test the error stays within the reported 30, 100 or 300 m.')+'</p>'+
+ table(t('Правило','Qoida','Rule'),missed,extra,[[t('Только точка','Faqat nuqta','Point only'),470,426],[t('С погрешностью','Xatolik bilan','With margin'),0,1978]])+
+ '<p>'+t('Если ошибка достигает двух заявленных радиусов, у второго правила уже 204 пропуска. Такую систему важно проверить в городе.','Xato ko‘rsatilgan chegaradan ikki baravargacha oshsa, ikkinchi usulda 204 ta holat o‘tkazib yuboriladi. Shaharda sinov zarur.','Allow errors up to twice the reported margin and the second rule misses 204. Field testing is still needed.')+'</p>'+
+ '<h3>'+t('Прогноз · 16 259 срезов','Prognoz · 16 259 ta sinov','Forecast · 16,259 cutoffs')+'</h3>'+
+ '<p>'+t('64 независимых запуска симулятора, четыре режима. Событие — от четырёх сообщений за следующие 30 минут. Меньшее значение Brier означает более точные вероятности.','Simulyator 64 marta to‘rt rejimda sinovdan o‘tdi. Hodisa keyingi 30 daqiqada kamida 4 ta xabar kelishidir. Brier qancha past bo‘lsa, baho shuncha yaxshi.','64 held-out simulation seeds, four regimes. The target is four or more reports in the next 30 minutes. Lower Brier means better probability estimates.')+'</p>'+
+ table(t('Модель','Model','Model'),'Brier',missed,[[t('Быстрая','Tezkor','Fixed fast'),fmt(0.184619),3678],[t('Смешанная','Aralash','Mixture'),fmt(0.181251),3641]])+
+ '<p>'+t('При пороге 65% смешанная модель обнаружила 2 380 из 6 021 всплеска. Это на 37 больше. Лишних проверок тоже больше — 680 вместо 627.','65% chegarada aralash model 6 021 ta keskin o‘sishdan 2 380 tasini aniqladi. Bu 37 taga ko‘p. Ortiqcha tekshiruvlar 627 dan 680 ga oshdi.','At 65% the mixture caught 2,380 of 6,021 surges, 37 more than the baseline. Unnecessary reviews rose from 627 to 680.')+'</p>'+
+ '<h3>'+t('Что можно проверить здесь','Bu yerda nima sinaladi','What runs here')+'</h3><p>'+
+ t('Карта и порог пересчитываются в браузере. Ответы по SMS и прогноз записаны заранее. Код verify.py в репозитории проверяет арифметику сводных результатов.','Xarita va qaror chegarasi brauzerda hisoblanadi. SMS xulosalari va prognoz oldindan yozilgan. Repozitoriydagi verify.py umumiy natijalar hisobini tekshiradi.','The map rule and threshold run in your browser. SMS findings and forecast values are recorded examples. The repository includes verify.py to check aggregate arithmetic.')+'</p>'+
+ action('close',closed,'ok');
+ $('report').showModal();
+ $('report').scrollTop=0;
+}
+function render(focus){
+ document.documentElement.lang=lang;
+ $('country').textContent=t('Узбекистан','O‘zbekiston','Uzbekistan');
+ $('langs').innerHTML=langs.map(code=>button(code,code.toUpperCase(),lang===code)).join('');
+ $('title').textContent=t('Кому нужен сигнал?','Kimga xabar berish kerak?','Who needs an alert?');
+ $('lead').textContent=t('Три задачи городской безопасности. Меняйте условия и смотрите, как TRIAD принимает решение.',
+ 'Shahar xavfsizligi bo‘yicha uchta vazifa. Shartlarni o‘zgartiring va TRIAD qarorini kuzating.',
+ 'Explore three public safety decisions. Change the inputs and see how TRIAD responds.');
+ $('lab').innerHTML=icon('lab',16)+t('Учебная симуляция','O‘quv simulyatsiyasi','Synthetic data');
+ const names=[t('Оповещения','Xabarlar','Alerts'),t('Проверка SMS','SMS tahlili','SMS check'),t('Прогноз','Prognoz','Forecast')];
+ $('nav').innerHTML=names.map((label,i)=>button('page'+i,icon(scenes[i])+label,page===i)).join('');
+ $('results').innerHTML=t('Методика и результаты','Usul va natijalar','Methods and results')+icon('right',17);
+ $('privacy').textContent=t('Демо работает без доступа к GPS. Реальные оповещения не отправляются.','Demo GPS ishlatmaydi. Haqiqiy ogohlantirishlar yuborilmaydi.','The demo does not access GPS or send real alerts.');
+ $('reset').innerHTML=icon('reset',16)+t('Начать заново','Qayta boshlash','Start over');
+ [geo,messages,forecast][page]();
+ if(focus)document.querySelector('[data-act="'+focus+'"]')?.focus({preventScroll:true});
+}
+$('results').onclick=report;
+$('reset').onclick=()=>{state=initial();render()};
+document.addEventListener('click',event=>{
+ const op=event.target.closest('button')?.dataset.act;
+ if(!op)return;
+ if(op==='close')return $('report').close();
+ if(langs.includes(op))lang=op;
+ else if(op.startsWith('page'))page=Number(op.at(-1));
+ else if(op.startsWith('position'))state.position=Number(op.at(-1));
+ else if(op.startsWith('msg'))state.msg=Number(op.at(-1));
+ else if(op==='phase')state.phase=(state.phase+1)%3;
+ else if(op==='next')state.msg=(state.msg+1)%3;
+ else if(op==='reveal')state.revealed=!state.revealed;
+ render(op);
+});
+document.addEventListener('input',({target})=>{
+ if(target.id==='error'){state.error=Number(target.value);updateGeo()}
+ if(target.id==='threshold'){state.threshold=Number(target.value);updateForecast()}
+});
+window.addEventListener('hashchange',()=>{page=Math.max(0,scenes.indexOf(location.hash.slice(1)));render()});
+render();
+</script>
+</body>
+</html>
